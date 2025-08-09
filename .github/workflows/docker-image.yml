@@ -39,7 +39,7 @@ jobs:
             platform: linux/arm64
 
     name: Build ${{ matrix.platform }}
-    runs-on: ${{ matrix.runner }}
+    runs-on: puzl-ubuntu-latest
 
     permissions:
       contents: read
@@ -81,7 +81,8 @@ jobs:
           platforms: ${{ matrix.platform }}
           labels: ${{ steps.meta.outputs.labels }}
           file: ${{ env.DOCKERFILE }}
-          outputs: type=image,name=${{ env.REGISTRY }}/${{ inputs.image_name }},push-by-digest=true,name-canonical=true,push=true
+          outputs: type=image,name=${{ env.REGISTRY }}/${{ inputs.image_name 
+            }},push-by-digest=true,name-canonical=true,push=true
           cache-from: |
             type=registry,ref=${{ env.REGISTRY }}/${{ inputs.image_name }}:buildcache-${{ env.PLATFORM_PAIR }}
           # type=gha,scope=${{ github.workflow }}-${{ env.PLATFORM_PAIR }}
@@ -115,7 +116,7 @@ jobs:
 
   merge:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     permissions:
       contents: read
